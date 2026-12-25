@@ -299,6 +299,14 @@ export class CharacterWorldEngine {
     this.showcaseControls.update();
   }
 
+  public focusFaceShowcaseCamera(): void {
+    const ch = getCharacterById(this.activeCharId);
+    const faceY = ch.heightMeters * 0.885;
+    this.camera.position.set(0.06, faceY + 0.01, 0.58);
+    this.showcaseControls.target.set(0, faceY, 0.03);
+    this.showcaseControls.update();
+  }
+
   public async syncSquadMeshes(): Promise<void> {
     const members = this.squad.getMembers().filter((m) => !m.isLocal);
     const keepIds = new Set(members.map((m) => m.playerId));

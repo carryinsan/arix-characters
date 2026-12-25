@@ -60,7 +60,7 @@ describe('ARIX 3D Character GLB, Portrait & Audio Assets (V3.1)', () => {
       });
 
       expect(meshCount).toBeGreaterThanOrEqual(10);
-      expect(charTriangles).toBeGreaterThanOrEqual(800);
+      expect(charTriangles).toBeGreaterThanOrEqual(7_500);
       totalTriangles += charTriangles;
 
       // Verify articulated humanoid bone hierarchy exists
@@ -85,14 +85,14 @@ describe('ARIX 3D Character GLB, Portrait & Audio Assets (V3.1)', () => {
     }
 
     expect(hashes.size).toBe(8);
-    expect(totalTriangles).toBeGreaterThan(8_000);
+    expect(totalTriangles).toBeGreaterThan(60_000);
   });
 
   it('verifies all 8 SVG portraits, 8 voice WAVs, 4 footstep WAVs, and manifest JSON', () => {
     const manifestPath = path.join(PUBLIC_DIR, 'assets/characters/character-manifest.json');
     expect(fs.existsSync(manifestPath)).toBe(true);
     const manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf-8'));
-    expect(manifest.version).toBe('3.6.0');
+    expect(manifest.version).toBe('4.0.0');
     expect(manifest.characters).toHaveLength(8);
 
     for (const profile of CHARACTER_REGISTRY) {

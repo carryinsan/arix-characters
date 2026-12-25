@@ -25,6 +25,7 @@ export class CharacterDivisionApp {
   private progression: CharacterProgressionManager;
   private engine!: CharacterWorldEngine;
   private activeTab: ScreenTab = 'select';
+  private genderFilter: 'all' | 'male' | 'female' = 'all';
   private lastHud: WorldHudTelemetry | null = null;
   private notice = '';
 
@@ -138,7 +139,7 @@ export class CharacterDivisionApp {
         <img src="./${ch.portraitPath}" alt="${ch.name}" style="width:32px;height:32px;border-radius:6px;" />
         <div>
           <h1>ARIX / VEYRA CHARACTERS</h1>
-          <div class="sub">v3.6.0 &bull; Active: ${ch.name} (Lv ${prog.level}) &bull; Camera: ${this.profile.cameraMode.toUpperCase()}</div>
+          <div class="sub">v4.0.0 &bull; Active: ${ch.name} (Lv ${prog.level}) &bull; Camera: ${this.profile.cameraMode.toUpperCase()}</div>
         </div>
       </div>
       <div class="nav-group">
@@ -166,14 +167,19 @@ export class CharacterDivisionApp {
             <button class="btn" id="btn-random-char" style="flex:1;">Random Preview</button>
             <button class="btn" id="btn-voice-cue">Voice Cue</button>
           </div>
+          <div style="display:flex;gap:5px;margin-bottom:8px;">
+            <button class="btn ${this.genderFilter === 'all' ? 'active' : ''}" data-gfilter="all" style="flex:1;font-size:11px;">All (8)</button>
+            <button class="btn ${this.genderFilter === 'male' ? 'active' : ''}" data-gfilter="male" style="flex:1;font-size:11px;">Male (4)</button>
+            <button class="btn ${this.genderFilter === 'female' ? 'active' : ''}" data-gfilter="female" style="flex:1;font-size:11px;">Female (4)</button>
+          </div>
           <div class="roster-list">
-            ${CHARACTER_REGISTRY.map(
+            ${CHARACTER_REGISTRY.filter((c) => this.genderFilter === 'all' || c.gender === this.genderFilter).map(
               (c) => `
               <button class="roster-card ${c.id === ch.id ? 'selected' : ''}" data-cid="${c.id}">
                 <img src="./${c.portraitPath}" alt="${c.name}" />
                 <div>
-                  <div class="cname">${c.number}. ${c.name}</div>
-                  <div class="crole">${c.callsign} &bull; ${c.role}</div>
+                  <div class="cname">${c.number}. ${c.name} <span style="font-size:10px;opacity:0.75;">(${c.gender === 'female' ? 'F' : 'M'})</span></div>
+                  <div class="crole">${c.callsign} &bull; ${c.ethnicity}</div>
                 </div>
               </button>
             `
@@ -184,7 +190,8 @@ export class CharacterDivisionApp {
         <div style="display:flex;flex-direction:column;justify-content:flex-end;align-items:center;padding-bottom:8px;">
           <div class="hud-pill" style="display:flex;gap:8px;align-items:center;">
             <span style="font-size:11px;color:var(--muted)">Drag to Rotate &bull; Scroll to Zoom</span>
-            <button class="btn" id="btn-reset-cam">Reset View</button>
+            <button class="btn" id="btn-face-cam">Face Close-Up</button>
+            <button class="btn" id="btn-reset-cam">Full Body</button>
             <button class="btn" id="btn-preview-emote">Emote</button>
             <button class="btn" id="btn-preview-victory">Victory</button>
           </div>
@@ -193,14 +200,18 @@ export class CharacterDivisionApp {
         <aside class="panel">
           <h2>${ch.name} &mdash; ${ch.callsign}</h2>
           <div style="font-size:11px;color:var(--muted);margin-bottom:6px;">
-            Role: <strong style="color:var(--text)">${ch.role}</strong> &bull;
-            Height: <strong style="color:var(--text)">${ch.heightMeters}m</strong>
+            Gender: <strong style="color:var(--text)">${ch.gender.toUpperCase()}</strong> &bull;
+            Age: <strong style="color:var(--text)">${ch.age}</strong> &bull;
+            Height: <strong style="color:var(--text)">${ch.heightMeters}m</strong><br/>
+            Heritage: <strong style="color:var(--text)">${ch.ethnicity}</strong> &bull;
+            Role: <strong style="color:var(--text)">${ch.role}</strong>
           </div>
           <p style="margin:6px 0;">${ch.biography}</p>
           <p style="margin:6px 0;font-style:italic;color:var(--accent);">${ch.voiceLineText}</p>
           <div style="font-size:11px;color:var(--muted);margin-bottom:10px;">
-            <strong>Personality:</strong> ${ch.personality}<br/>
-            <strong>Appearance:</strong> ${ch.appearanceDescription}
+            <strong>Facial Profile:</strong> ${ch.faceFeatures}<br/>
+            <strong>Silhouette & Gear:</strong> ${ch.appearanceDescription}<br/>
+            <strong>Personality:</strong> ${ch.personality}
           </div>
 
           <h3>Exploration Abilities (Non-Combat)</h3>
@@ -257,7 +268,14 @@ export class CharacterDivisionApp {
     layer.querySelector('#btn-voice-cue')?.addEventListener('click', () =>
       this.engine.audio.playVoicePreview(ch.id)
     );
+    layer.querySelector('#btn-face-cam')?.addEventListener('click', () => this.engine.focusFaceShowcaseCamera());
     layer.querySelector('#btn-reset-cam')?.addEventListener('click', () => this.engine.resetShowcaseCamera());
+    layer.querySelectorAll<HTMLButtonElement>('[data-gfilter]').forEach((b) =>
+      b.addEventListener('click', () => {
+        this.genderFilter = b.dataset.gfilter as 'all' | 'male' | 'female';
+        this.renderUI();
+      })
+    );
     layer.querySelector('#btn-preview-emote')?.addEventListener('click', () => this.engine.triggerEmote('emote'));
     layer.querySelector('#btn-preview-victory')?.addEventListener('click', () => this.engine.triggerEmote('victory'));
     layer.querySelector('#btn-go-wardrobe')?.addEventListener('click', () => this.switchTab('wardrobe'));

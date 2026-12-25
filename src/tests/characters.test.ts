@@ -27,11 +27,13 @@ const ALL_SLOTS: WardrobeSlot[] = [
 
 describe('ARIX Character Registry & Progression (V3.0 - V3.5)', () => {
   it('defines 8 unique original playable characters with complete metadata', () => {
-    expect(CHARACTER_SYSTEM_VERSION).toBe('3.6.0');
+    expect(CHARACTER_SYSTEM_VERSION).toBe('4.0.0');
     expect(CHARACTER_REGISTRY).toHaveLength(8);
 
     const ids = new Set(CHARACTER_REGISTRY.map((c) => c.id));
     expect(ids.size).toBe(8);
+    expect(CHARACTER_REGISTRY.filter((c) => c.gender === 'male')).toHaveLength(4);
+    expect(CHARACTER_REGISTRY.filter((c) => c.gender === 'female')).toHaveLength(4);
 
     for (const expectedId of [
       'aryan',

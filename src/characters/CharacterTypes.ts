@@ -1,4 +1,4 @@
-export const CHARACTER_SYSTEM_VERSION = '3.6.0';
+export const CHARACTER_SYSTEM_VERSION = '4.0.0';
 
 export type CharacterId =
   | 'aryan'
@@ -9,6 +9,8 @@ export type CharacterId =
   | 'elena'
   | 'zero'
   | 'vex';
+
+export type CharacterGender = 'male' | 'female';
 
 export type CameraMode = 'third-person' | 'first-person';
 
@@ -89,6 +91,10 @@ export interface CharacterProfile {
   personality: string;
   biography: string;
   appearanceDescription: string;
+  gender: CharacterGender;
+  age: number;
+  ethnicity: string;
+  faceFeatures: string;
   heightMeters: number;
   modelPath: string;
   portraitPath: string;
