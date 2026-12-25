@@ -1,0 +1,25 @@
+{
+  "name": "arix-characters",
+  "version": "3.6.0",
+  "private": true,
+  "description": "VEYRA / ARIX Complete Character System v3.6.0 — 8 Playable Characters, TPP/FPP Camera, Rapier 3D Physics, Abilities, Wardrobe, Progression & Squad Sync",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@dimforge/rapier3d-compat": "^0.14.0",
+    "three": "^0.170.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/three": "^0.170.0",
+    "typescript": "^5.7.2",
+    "vite": "^6.0.3",
+    "vitest": "^2.1.8"
+  }
+}

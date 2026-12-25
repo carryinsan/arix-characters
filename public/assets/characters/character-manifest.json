@@ -1,0 +1,129 @@
+{
+  "project": "ARIX / VEYRA Character Division",
+  "version": "3.6.0",
+  "assetStatus": "articulated_dev_glb_ready_for_studio_swap",
+  "characters": [
+    {
+      "id": "aryan",
+      "name": "ARYAN",
+      "heightMeters": 1.82,
+      "modelPath": "assets/characters/aryan/model/aryan.glb",
+      "portraitPath": "assets/characters/aryan/portraits/portrait.svg",
+      "voicePreviewPath": "assets/characters/aryan/audio/voice_preview.wav",
+      "triangles": 1288,
+      "vertices": 1626,
+      "bytes": 155016,
+      "sha256": "30439162f850a5b6",
+      "status": "articulated_dev_glb"
+    },
+    {
+      "id": "nyra",
+      "name": "NYRA",
+      "heightMeters": 1.73,
+      "modelPath": "assets/characters/nyra/model/nyra.glb",
+      "portraitPath": "assets/characters/nyra/portraits/portrait.svg",
+      "voicePreviewPath": "assets/characters/nyra/audio/voice_preview.wav",
+      "triangles": 1316,
+      "vertices": 1674,
+      "bytes": 156064,
+      "sha256": "14c725a056f61277",
+      "status": "articulated_dev_glb"
+    },
+    {
+      "id": "kade",
+      "name": "KADE",
+      "heightMeters": 1.86,
+      "modelPath": "assets/characters/kade/model/kade.glb",
+      "portraitPath": "assets/characters/kade/portraits/portrait.svg",
+      "voicePreviewPath": "assets/characters/kade/audio/voice_preview.wav",
+      "triangles": 1268,
+      "vertices": 1600,
+      "bytes": 153580,
+      "sha256": "90bf8050d74fae8b",
+      "status": "articulated_dev_glb"
+    },
+    {
+      "id": "zara",
+      "name": "ZARA",
+      "heightMeters": 1.75,
+      "modelPath": "assets/characters/zara/model/zara.glb",
+      "portraitPath": "assets/characters/zara/portraits/portrait.svg",
+      "voicePreviewPath": "assets/characters/zara/audio/voice_preview.wav",
+      "triangles": 1376,
+      "vertices": 1653,
+      "bytes": 157196,
+      "sha256": "db62d512206ffe31",
+      "status": "articulated_dev_glb"
+    },
+    {
+      "id": "ryder",
+      "name": "RYDER",
+      "heightMeters": 1.79,
+      "modelPath": "assets/characters/ryder/model/ryder.glb",
+      "portraitPath": "assets/characters/ryder/portraits/portrait.svg",
+      "voicePreviewPath": "assets/characters/ryder/audio/voice_preview.wav",
+      "triangles": 1256,
+      "vertices": 1576,
+      "bytes": 152952,
+      "sha256": "0b81e3612e26d127",
+      "status": "articulated_dev_glb"
+    },
+    {
+      "id": "elena",
+      "name": "ELENA",
+      "heightMeters": 1.74,
+      "modelPath": "assets/characters/elena/model/elena.glb",
+      "portraitPath": "assets/characters/elena/portraits/portrait.svg",
+      "voicePreviewPath": "assets/characters/elena/audio/voice_preview.wav",
+      "triangles": 1296,
+      "vertices": 1638,
+      "bytes": 154684,
+      "sha256": "1c884ac071a04b19",
+      "status": "articulated_dev_glb"
+    },
+    {
+      "id": "zero",
+      "name": "ZERO",
+      "heightMeters": 1.81,
+      "modelPath": "assets/characters/zero/model/zero.glb",
+      "portraitPath": "assets/characters/zero/portraits/portrait.svg",
+      "voicePreviewPath": "assets/characters/zero/audio/voice_preview.wav",
+      "triangles": 1288,
+      "vertices": 1626,
+      "bytes": 155084,
+      "sha256": "24a1602d746ceb46",
+      "status": "articulated_dev_glb"
+    },
+    {
+      "id": "vex",
+      "name": "VEX",
+      "heightMeters": 1.84,
+      "modelPath": "assets/characters/vex/model/vex.glb",
+      "portraitPath": "assets/characters/vex/portraits/portrait.svg",
+      "voicePreviewPath": "assets/characters/vex/audio/voice_preview.wav",
+      "triangles": 1256,
+      "vertices": 1576,
+      "bytes": 152172,
+      "sha256": "b41b33787d336081",
+      "status": "articulated_dev_glb"
+    }
+  ],
+  "footsteps": [
+    {
+      "surface": "concrete",
+      "path": "assets/audio/footsteps/concrete.wav"
+    },
+    {
+      "surface": "grass",
+      "path": "assets/audio/footsteps/grass.wav"
+    },
+    {
+      "surface": "gravel",
+      "path": "assets/audio/footsteps/gravel.wav"
+    },
+    {
+      "surface": "metal",
+      "path": "assets/audio/footsteps/metal.wav"
+    }
+  ]
+}

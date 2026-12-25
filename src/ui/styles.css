@@ -1,0 +1,130 @@
+:root {
+  --bg: #0c1016;
+  --panel: rgba(18, 24, 33, 0.92);
+  --panel-solid: #151c26;
+  --panel-alt: #1d2634;
+  --border: #2a3646;
+  --text: #e6edf5;
+  --muted: #93a3b5;
+  --accent: #c8a96e;
+  --accent-bg: rgba(200, 169, 110, 0.16);
+  --good: #6aa87b;
+  --font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+* { box-sizing: border-box; }
+html, body {
+  margin: 0; padding: 0; width: 100%; height: 100%;
+  background: var(--bg); color: var(--text);
+  font-family: var(--font-sans); font-size: 13px; overflow: hidden;
+}
+
+.app-root {
+  position: relative; width: 100vw; height: 100vh; display: flex; flex-direction: column;
+}
+
+.canvas-stage {
+  position: absolute; inset: 0; z-index: 1;
+}
+
+.topbar {
+  position: relative; z-index: 10;
+  display: flex; align-items: center; justify-content: space-between; gap: 14px;
+  padding: 10px 18px;
+  background: rgba(13, 17, 24, 0.92);
+  border-bottom: 1px solid var(--border);
+  backdrop-filter: blur(8px);
+}
+
+.brand { display: flex; align-items: center; gap: 10px; }
+.brand h1 { margin: 0; font-size: 15px; letter-spacing: 0.14em; }
+.brand .sub { font-size: 11px; color: var(--muted); font-family: var(--font-mono); }
+
+.nav-group { display: flex; gap: 6px; flex-wrap: wrap; }
+.btn {
+  background: var(--panel-alt); color: var(--text);
+  border: 1px solid var(--border); border-radius: 6px;
+  padding: 6px 12px; font-size: 12px; font-weight: 600; cursor: pointer;
+}
+.btn:hover { border-color: var(--accent); }
+.btn.active, .btn.primary {
+  background: var(--accent-bg); border-color: var(--accent); color: var(--accent);
+}
+
+.overlay-layout {
+  position: relative; z-index: 5; flex: 1;
+  display: grid; grid-template-columns: 280px 1fr 320px;
+  grid-template-rows: 1fr auto; gap: 12px; padding: 14px 18px;
+  pointer-events: none;
+}
+
+.panel {
+  pointer-events: auto;
+  background: var(--panel); border: 1px solid var(--border);
+  border-radius: 10px; padding: 12px 14px;
+  backdrop-filter: blur(10px); overflow-y: auto;
+}
+
+.panel h2, .panel h3 {
+  margin: 0 0 8px 0; font-size: 11px; text-transform: uppercase;
+  letter-spacing: 0.1em; color: var(--accent);
+}
+
+.roster-list { display: flex; flex-direction: column; gap: 6px; }
+.roster-card {
+  display: flex; align-items: center; gap: 10px; padding: 7px 9px;
+  background: var(--panel-alt); border: 1px solid var(--border); border-radius: 7px;
+  cursor: pointer; text-align: left; color: var(--text);
+}
+.roster-card.selected {
+  border-color: var(--accent); background: rgba(200, 169, 110, 0.15);
+}
+.roster-card img { width: 42px; height: 42px; border-radius: 6px; }
+.roster-card .cname { font-weight: 700; font-size: 13px; }
+.roster-card .crole { font-size: 11px; color: var(--muted); }
+
+.bottom-bar {
+  grid-column: 1 / -1;
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 14px; flex-wrap: wrap;
+}
+
+.ability-box {
+  background: var(--panel-alt); border: 1px solid var(--border);
+  border-radius: 7px; padding: 8px 10px; margin-bottom: 8px;
+}
+
+.progress-track {
+  height: 8px; background: #0e131a; border-radius: 4px;
+  overflow: hidden; border: 1px solid var(--border); margin: 5px 0;
+}
+.progress-fill { height: 100%; background: var(--accent); }
+
+.wardrobe-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
+}
+
+.world-hud {
+  position: relative; z-index: 8; flex: 1; pointer-events: none;
+  display: flex; flex-direction: column; justify-content: space-between; padding: 14px 18px;
+}
+
+.hud-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+.hud-pill {
+  pointer-events: auto;
+  background: rgba(14, 19, 26, 0.85); border: 1px solid var(--border);
+  border-radius: 8px; padding: 8px 12px; backdrop-filter: blur(8px);
+}
+.hud-crosshair {
+  position: fixed; left: 50%; top: 50%; width: 10px; height: 10px;
+  margin-left: -5px; margin-top: -5px; border: 1.5px solid rgba(230, 237, 245, 0.65);
+  border-radius: 50%; pointer-events: none; z-index: 6;
+}
+
+select {
+  width: 100%; background: var(--panel-alt); color: var(--text);
+  border: 1px solid var(--border); border-radius: 5px; padding: 5px 7px; font-size: 12px;
+}
+
+.hidden { display: none !important; }
